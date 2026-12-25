@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tarprompts"
+  short_description: "Add randomized internal decoys with owner alerts"
+  default_prompt: "Use $tarprompts to inspect this project, implement suitable decoys and test alerts to the service owner."

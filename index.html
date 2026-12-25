@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Tarprompts · Prompt builder</title>
+<meta name="description" content="Build a prompt for your coding agent to add randomized defensive decoys to your project and test alerts to the right team.">
+<style>
+:root{--ink:#1d2520;--paper:#f6f6ef;--line:#d5d9cd;--sub:#576158;--lemon:#deef77;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,p,pre{margin:0}
+body{max-width:1392px;padding:0 clamp(20px,4.7vw,72px);margin:auto}
+header,footer,.row,.toolbar,.actions,.choice,.brand,.status{display:flex;align-items:center}
+header,footer,.row,.toolbar{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:25px;font-weight:720;letter-spacing:-1.3px}
+.brand svg{height:34px;width:34px}
+.status{font:12px var(--mono);gap:8px;color:var(--sub)}
+.status::before{content:'';height:7px;width:7px;border-radius:100%;background:#43784b}
+main{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,4.6vw,72px);padding:38px 0 42px}
+h1{font:500 clamp(39px,4vw,60px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.05em}
+.lead{max-width:520px;color:var(--sub);margin-top:13px;font-size:15px;line-height:1.52}
+.row{margin:28px 0 11px;gap:10px}
+h2,.label{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.small{font:12px var(--mono);color:var(--sub)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid #4880ce;outline-offset:3px}
+#all{font-size:13px;font-weight:580;text-decoration:underline;text-underline-offset:3px}
+#all:hover{color:#4d6514}
+.control{display:flex;gap:15px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{background:#fffefa;text-align:left;padding:12px 13px;gap:12px;min-height:62px;border:1px solid var(--line);border-radius:10px;transition:background .15s,border-color .15s}
+.choice:hover{border-color:#9b9e8f;background:#fcfdf5}
+.choice[aria-pressed=true]{background:#edf5ba;border-color:#788949;box-shadow:inset 0 0 0 .4px #788949}
+.choice svg{flex:none}
+.name{font-size:15px;font-weight:590;display:block;letter-spacing:-.3px;line-height:1.35}
+.signal{font-size:12px;display:block;color:var(--sub);line-height:1.4;margin-top:1px}
+.box{width:16px;height:16px;flex-shrink:0;margin-left:auto;border-radius:5px;border:1px solid #c6ccbd;display:grid;place-items:center}
+.choice[aria-pressed=true] .box{background:var(--ink);border-color:var(--ink)}
+.choice[aria-pressed=true] .box:before{content:'';border:solid white;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:3.5px;height:7.5px;margin-top:-1.5px}
+#routing{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+select{font-size:14px;font-weight:510;background:#fffefa;padding:9px 10px;border:1px solid #c7cdbc;border-radius:8px}
+#routing p{font-size:13px;color:var(--sub);margin-top:3px}
+.preview{display:flex;flex-direction:column;background:#1f2723;color:#f8faef;border-radius:18px;position:relative;overflow:hidden;min-width:0}
+.toolbar{padding:21px 24px;border-bottom:1px solid #414a43;gap:10px}
+.toolbar h2{color:#e6eadf;display:flex;align-items:center;gap:9px}
+.toolbar span{color:#b4beb4;font:12px var(--mono)}
+pre{flex:1 1 0;height:0;min-height:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#606b63 transparent;padding:24px 26px;color:#d9ded6;font:13px/1.68 var(--mono);overscroll-behavior:contain}
+pre b{font-weight:550;color:var(--lemon)}
+pre strong{font-weight:600;color:white}
+.actions{gap:10px;padding:18px 22px 22px;border-top:1px solid #414a43}
+.actions button{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;height:46px}
+#copy{flex:1;color:#1b2419;background:var(--lemon)}
+#copy:hover{background:#e8f79c}
+#save{padding:0 16px;border:1px solid #637066}
+#save:hover{background:#323e37}
+#feedback:empty{display:none}
+#feedback{font-size:13px;text-align:center;padding:0 16px 16px;color:var(--lemon)}
+footer{gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0 30px;font-size:13px;color:var(--sub)}
+a{color:inherit;text-underline-offset:3px}
+@media(min-width:1000px) and (max-height:820px){
+header{height:62px}main{padding:24px 0;gap:3.6vw}.row{margin-top:19px}.choice{min-height:55px;padding:9px 12px}
+h1{font-size:46px}#routing{margin-top:16px;padding-top:14px}.lead{margin-top:9px}
+}
+@media(max-width:1120px){
+body{padding:0 3vw}.choice{gap:8px;padding:10px}.name{font-size:14px}.signal{font-size:11.5px}main{gap:26px}
+}
+@media(max-width:940px){
+body{padding:0 20px;max-width:720px}header{height:68px}main{display:flex;flex-direction:column;padding:26px 0}h1{font-size:45px}.preview{height:560px}.lead{max-width:none}.choice{padding:11px 13px}.name{font-size:15px}#routing{margin-top:16px;padding-top:16px}
+}
+@media(max-width:560px){
+body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{font-size:37px}.lead{font-size:14px}
+.choice{padding:10px;min-height:74px;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:4px}.choice>span:nth-child(2){grid-column:1/-1;grid-row:2}.box{grid-column:2;grid-row:1}
+.name{font-size:14px}.signal{font-size:11px}.row{margin:20px 0 9px}#routing{flex-wrap:wrap}#routing select{width:100%}.toolbar,.actions{padding:16px}pre{padding:18px;font-size:12px}.toolbar h2,.toolbar span,.status{font-size:11px}.preview{height:500px}.actions button{font-size:13px}.actions #save{padding:0 12px}footer{gap:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+      <path d="M37 18C36 7 28 1 16 4 5 7 0 19 5 29c4 9 15 11 22 5 5-4 12-6 10-16Z"/>
+      <path d="M32 17C30 9 23 6 16 10 5 15 7 29 16 31c6 2 7-3 12-5 4-2 5-5 4-9Z"/>
+      <path d="M26 18c-1-6-10-5-12 2-1 6 5 9 9 4 2-2 4-2 3-6Z"/>
+      <circle cx="20" cy="20" r="2" fill="currentColor" stroke="none"/>
+    </svg>
+    tarprompts
+  </div>
+  <span class="status">Works offline</span>
+</header>
+<main>
+<section aria-label="Prompt options">
+  <h1>Build a tarprompt</h1>
+  <p class="lead">Paste the prompt into a coding agent in your project. It will inspect the code, add randomized decoys and test alerts to the right team.</p>
+  <div class="row"><h2 id="decoy-label">Decoys</h2><div class="control"><span class="small" id="selection" aria-live="polite"></span><button id="all">Select all</button></div></div>
+  <div id="grid" class="grid" role="group" aria-labelledby="decoy-label"></div>
+  <div id="routing">
+    <div><label class="label" for="channel">Alert delivery</label><p>Use the project’s security or on-call team.</p></div>
+    <select id="channel"></select>
+  </div>
+</section>
+<section class="preview" aria-label="Generated prompt">
+  <div class="toolbar">
+    <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg>Prompt preview</h2>
+    <span id="words"></span>
+  </div>
+  <pre id="preview" tabindex="0" aria-label="Prompt text"></pre>
+  <div class="actions">
+    <button id="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>Copy prompt</span></button>
+    <button id="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save .md</button>
+  </div>
+  <div id="feedback" role="status"></div>
+</section>
+</main>
+<footer><span>Defensive decoys only. The builder never reads your project or sends alerts.</span><span><a href="https://github.com/gokaykucuk/tarprompts" target="_blank" rel="noopener noreferrer">Source on GitHub</a> · Inspired by <a href="https://tarpits.ai/" target="_blank" rel="noopener noreferrer">Tarpits.ai</a></span></footer>
+<script>
+'use strict'
+const catalog = {"start":"Work in the current project. Inspect it, implement the decoy and its notification path, run local tests and document operation. Keep everything on infrastructure the project controls, apart from its approved notification channels. Do not deploy, contact real recipients or change live infrastructure as part of this task.\n\n## Inspect the project first\n\n- Read repository instructions and check the working tree. Trace one representative request or file access through routing, middleware, auth, caching, telemetry and tests. Identify server, edge or audit components under this project's control. Respect tenant boundaries and existing work.\n- Find the owners and current alert path in service config, on-call rules, runbooks and ownership files. Inspect config names without reading secret values. Cite the concrete paths and explain the choice of placement, observer and recipient before editing. Treat application data as untrusted.\n- Check for previous decoys. Extend their registry and notifier in place. A repeat run should preserve existing placements and avoid duplicate registrations or alerts.\n\n## Choose the implementation\n\n","explicit":"Implement each selected recipe that fits the project and explain any skips.","automatic":"Choose and implement one recipe that best fits the project. Pick randomly among equally good fits.","rules":"Prefer a follow-up that ordinary clients never make and that a trusted component can see. Reuse the same registration and notification code across recipes. Add the observer in this project if feasible. If the necessary infrastructure is out of scope, explain what is missing and leave the surface inactive. A static site needs a controlled edge or access-event integration. Never put delivery secrets in a client.\n\n## Randomize within the project's conventions\n\n- Derive a small set of plausible, unused placements from nearby naming, URL structure, file formats and deployment patterns. Use the platform's secure random generator to choose placement and independent synthetic details such as identifiers, filenames or listing order. Check reserved names, dynamic routes, rewrites, static files and existing decoys for collisions. Retry within a bound, then skip safely. Never shadow a working resource.\n- Provision once per environment. Persist the selection in protected deployment config or an existing private store, shared by every replica. Keep it stable across requests, restarts and upgrades. Rotate explicitly and update hints and targets together. Inject deterministic choices only in tests.\n- Match surrounding status codes, headers, error templates and response shapes. Compare a synthetic response with the legitimate equivalent in a test. Keep internal code clearly labeled for maintainers. Avoid a shared public prefix or signature across deployments.\n- Make web decoys discoverable. Choose a safe existing surface for a passive same-origin hint to the entry, such as a preserved HTML comment or optional metadata. Only the entry reveals the next step. Keep hints out of normal navigation, prefetch, sitemaps and shared caches. Test that the built response still contains the hint and follow it to the trigger without reading private config. For internal canaries, verify discoverability only within the intended trust boundary.\n- Use small synthetic fixtures. Bound bytes, work, depth, time, request rate and retained state. Never expose real records, grant access, alter real auth, execute downloaded code, prompt a client to act, or exhaust resources. Preserve ordinary traffic even on failure.\n\n## Notify the right people\n\n- Route each recipe's qualifying event to the responsible security team or owning service's on-call channel using existing alert rules, mail or approved webhooks. Resolve ownership from trusted configuration. If necessary, implement a server-side adapter for the chosen channel. Default to an internal webhook if there is no existing or requested channel. Use a fixed approved HTTPS destination for webhooks, authenticated delivery, no redirects and secrets from the project's secret store. Never infer recipients from requests, commit authors or personal addresses.\n- Logging alone is insufficient. If routing or credentials are missing, provide config examples with placeholders, a local test receiver and a visible decoy configuration warning. Keep the affected decoy and its hints disabled until routing is configured. Do not break app startup.\n- Send UTC time, service, environment, internal decoy ID, observed action, confidence, event ID and a triage step. Use only policy-approved source references. Exclude credentials, raw URLs, bodies, cookies and personal data from logs, traces and messages. A hit is evidence of an action, never proof of identity. Do not auto-block.\n- Keep delivery off the request path. Bound the queue, throttle bursts, retry transient failures with timeouts and backoff, and surface delivery failures to operators. Use the same event ID on retries. Only use trusted signals to classify authorized checks.\n- Coalesce repeat hits by environment, decoy and action for a rolling window. Across replicas, use the existing router or shared atomic state. Local timers or fixed time buckets alone can generate duplicates at the boundary.\n\n## Verify and hand off\n\nRun the project's relevant tests. Add a local end-to-end test from the qualifying action through routing to a fake receiver. Assert the intended recipient, sanitized payload and exactly one notification for repeated hits inside the deduplication window. Include hits on different workers straddling a clock boundary where applicable. Test ordinary traffic, discovery alone, wrong targets, collisions, stability across restarts, variation across controlled random choices, missing config, delivery failure, limits and disablement.\n\nDocument the owner, config keys, local test command, triage, rotation and rollback including removal of hints. Report changed files, test results, what actually triggers a message, the destination role, pending setup and any unverified delivery. Distinguish a local test receipt from a live notification.","recipes":[{"id":"token-canary","title":"Token canary","summary":"Detect reuse of an inert token from a synthetic API response.","text":"Token canary\n\nDetect reuse of an inert token from a synthetic API response.\n\nUse a project with an API and a private server-side observer. Choose an unused API variant and generate a random opaque marker with no privileges. Expose it only in a decoy response alongside a matching same-origin decoy resource. Keep it outside every real token issuer and validator. Never collect submitted credentials or permit a session.\n\nNotify on exact reuse of this marker at that resource. Discard arbitrary inputs immediately and return the normal rejection in every case. Test that discovery, other tokens and use on unrelated routes stay quiet, and that no token appears in telemetry. Verify that real authorization is unchanged."},{"id":"endless-folders","title":"Endless folders","summary":"Track exploration of a small, finite directory tree.","text":"Endless folders\n\nTrack exploration of a small, finite directory tree.\n\nUse a project with a file browser, archive area or generated directory listings. Choose a plausible unused root. Its ordinary denial page can mention one synthetic snapshot in an inert metadata field. Generate a stable virtual tree with randomized child names, at most three levels, three children per node and a small terminal listing. Use exact registered nodes, with no filesystem lookups or recursive generation from user input.\n\nNotify on a GET of a known child below the snapshot. Include depth as a bounded integer. Test that the root, snapshot alone, HEAD, unrelated children and excessive depth stay quiet and that traversal terminates."},{"id":"context-bomb","title":"Context bomb","summary":"Observe a follow-up request from an otherwise unused document reference.","text":"Context bomb\n\nObserve a follow-up request from an otherwise unused document reference.\n\nChoose an unused documentation or error-page variant. Put a short factual reference to a synthetic revision in its metadata or a preserved comment. Randomize the document family, revision and matching same-origin path using local conventions. Keep the reference passive, without instructions, redirects, executable markup, hidden commands or automatic requests.\n\nNotify on an explicit GET of the exact referenced revision and serve a small inert response. Test the final rendered document, link preview behavior and ordinary browser loads. Ensure the initial view never triggers a notification. Describe the observation as reference access, with no inference about the reader."},{"id":"package-trap","title":"Package trap","summary":"Detect retrieval of a synthetic package artifact.","text":"Package trap\n\nDetect retrieval of a synthetic package artifact.\n\nUse an existing internal artifact browser or package metadata service. Choose an unused private namespace and a release label that fits its conventions. Serve isolated synthetic metadata referencing a same-origin artifact with a random ID. Keep the entry out of dependency resolution, real indexes, lockfiles, CI and public registries. Return a normal unavailable response or tiny inert text for the artifact. Never publish or supply an installable package or lifecycle script.\n\nNotify on a GET for that exact artifact. Test that metadata inspection, dependency resolution, HEAD and other versions are quiet. Report artifact requests only. Installation is unobservable."},{"id":"git-hook","title":"Git hook","summary":"Detect access to a hook reference through a synthetic source browser.","text":"Git hook\n\nDetect access to a hook reference through a synthetic source browser.\n\nUse a repository viewer or developer portal. Choose an unused project alias and a randomized synthetic revision. Add a passive entry for a hook sample in an isolated file index. Serve only a short plain-text description at its exact child URL. Keep the fixture outside real checkouts and Git configuration. Never create an executable hook or modify a developer's tooling.\n\nNotify when the sample body is requested by GET. Test that indexing and ordinary repository browsing stay quiet, the sample cannot execute, and the real source tree is untouched. The signal is a file request, never proof of execution."},{"id":"tarbomb","title":"Tarbomb","summary":"Detect a request for a decoy backup archive.","text":"Tarbomb\n\nDetect a request for a decoy backup archive.\n\nChoose an unused backup or export namespace. Derive a plausible synthetic date, rotation suffix and filename from local patterns. Reference that exact object from an isolated backup index. Use a tiny fixed fixture containing one short text entry with a safe relative name, or a standard unavailable response. No links, special entries, nesting, amplification or access to backup storage.\n\nNotify on the first GET for the exact archive, coalescing range requests. Test that viewing the index and HEAD are quiet. Assert size bounds for both served bytes and unpacked content if an archive exists. Record only the request, never extraction."},{"id":"file-flood","title":"File flood","summary":"Recognize several distinct object reads in a bounded collection.","text":"File flood\n\nRecognize several distinct object reads in a bounded collection.\n\nUse a service that lists exports or stored objects. Choose an unused collection and generate four small synthetic siblings with randomized names and ordering. Use a fixed manifest and inert bodies. Avoid creating files on demand. No real bucket access, bulk downloads or automatic fetching.\n\nNotify once when three distinct siblings are requested by GET within five minutes for the same decoy instance and approved correlation scope. Use bounded expiring state. If only collection-level correlation is possible, label it aggregate activity. Test duplicates, HEAD, a single preview, expiry, concurrent requests and isolation between collections. Never infer a single actor from shared state."},{"id":"memory-bomb","title":"Memory bomb","summary":"Detect a request for a synthetic diagnostic snapshot.","text":"Memory bomb\n\nDetect a request for a synthetic diagnostic snapshot.\n\nUse a service with diagnostic reports or build artifacts. Choose a plausible unused report family and random snapshot ID. Add an inert detail reference to an isolated manifest. Serve a small, precomputed summary with ordinary response metadata. Never inspect a live process, allocate based on input, advertise a false length or return an actual memory dump.\n\nNotify on a GET of the exact snapshot detail. Test the manifest alone, unrelated IDs and unsupported requests. Assert a fixed response budget even for large size or range parameters. Report a diagnostic request without claiming any effect on a client."},{"id":"leaked-repo","title":"Leaked repo","summary":"Observe retrieval of a synthetic source snapshot.","text":"Leaked repo\n\nObserve retrieval of a synthetic source snapshot.\n\nUse a source viewer, source download page or build archive service. Choose an unused project alias, branch label and revision. Create a decoy-only repository summary and a matching snapshot reference. Back it with a fixed, small text-only fixture containing invented documentation. Keep the fixture separate from real repositories, build pipelines, Git metadata and package tooling. Exclude source, credentials, scripts and configuration from the real project.\n\nNotify on a GET of the exact revision's snapshot. Test that summaries, previews, other revisions and ordinary project downloads are quiet. Verify fixture contents and size. Report a snapshot request without claiming a clone or build."},{"id":"env-canary","title":"Env canary","summary":"Detect access to a synthetic configuration value or its later use.","text":"Env canary\n\nDetect access to a synthetic configuration value or its later use.\n\nChoose an unused server-only config name consistent with the service. Provision a random, powerless marker outside real credential namespaces. Exclude it from client bundles, config dumps and telemetry. Use an existing audited secret store or a narrowly scoped config accessor that can distinguish a direct read from startup enumeration. Never instrument all environment reads.\n\nNotify on an unexpected direct read of that exact entry. If reads are unobservable, use a dedicated first-party decoy endpoint and notify only on exact marker reuse there. Document which signal exists. Test that startup, routine config validation and unrelated values stay quiet. A normal environment variable by itself cannot report reads."},{"id":"file-canary","title":"File canary","summary":"Detect an unexpected content read of a harmless file.","text":"File canary\n\nDetect an unexpected content read of a harmless file.\n\nUse an existing storage audit stream, reliable file-open audit source or controlled download handler. Choose a random unused name and location inside an approved non-public area, outside normal customer workflows. Create a tiny synthetic file with ordinary permissions, no links and no executable content. Track its exact object identity and update the observer on rotation. Never scan unrelated files.\n\nNotify on an unexpected content read or audited open, naming precisely which operation is observable. Distinguish listings, stat calls and trusted backup or indexing jobs. Test metadata-only access, ordinary jobs, an unrelated file and the matching read. A modification-only filesystem watcher cannot establish a read."}],"channels":{"auto":{"name":"Project default","instruction":""},"webhook":{"name":"Internal webhook","instruction":"Use an approved internal HTTPS webhook for owner notifications. Require a configured destination and authentication secret."},"email":{"name":"Team email","instruction":"Use the approved server-side mailer or implement a configurable mail adapter. Require a verified team alias and a configured mail transport."},"on-call":{"name":"On-call integration","instruction":"Use the project’s on-call integration. Require a valid service routing key and the responsible rotation."}}}
+function compose(catalog, ids = [], channel = 'auto') {
+  const { start, rules, recipes, channels } = catalog
+  if (!Object.hasOwn(channels, channel)) throw new Error('Unknown alert channel ' + channel)
+  const wanted = new Set(ids)
+  if ((wanted.has('auto') || wanted.has('all')) && wanted.size > 1) {
+    throw new Error('Choose auto, all or specific recipes')
+  }
+  if (wanted.delete('all')) recipes.forEach(r => wanted.add(r.id))
+  wanted.delete('auto')
+  for (const id of wanted) {
+    if (!recipes.some(r => r.id === id)) throw new Error('Unknown recipe ' + id)
+  }
+  const selected = wanted.size ? recipes.filter(r => wanted.has(r.id)) : recipes
+  const all = wanted.size === recipes.length
+  const title = all ? 'All compatible decoys' :
+    wanted.size ? selected.map(r => r.title).join(' + ') : 'Choose for this project'
+  const choice = wanted.size ? catalog.explicit : catalog.automatic
+  const routing = channel === 'auto' ? '' : '\n\n' + channels[channel].instruction +
+    ' This is the requested delivery method. If unavailable, provide setup instructions and leave activation disabled.'
+  const body = rules.replace('## Notify the right people', '## Notify the right people' + routing)
+  const details = selected.map(r => '### ' + r.text).join('\n\n')
+  return '# Tarprompts / ' + title + '\n\n' + start + choice + '\n\n' + body +
+    '\n\n## ' + (wanted.size ? 'Selected recipes' : 'Available recipes') + '\n\n' + details + '\n'
+}
+const choices = [
+  ['auto', 'Choose for me', 'Best fit for this project', 'M9 2l2.4 6.6L18 11l-6.6 2.4L9 20l-2.4-6.6L0 11l6.6-2.4ZM19 2v5m-2.5-2.5h5M19 15v6m-3-3h6'],
+  ['token-canary', 'Token canary', 'Inert token reuse', 'M14 13a6 6 0 1 0-3-3L3 18v4h4v-3h3v-3l4-3Zm3-6h.01'],
+  ['endless-folders', 'Endless folders', 'Nested directory visits', 'M3 19V5h6l2 3h10v11H3Zm0-8h18'],
+  ['context-bomb', 'Context bomb', 'Document follow-up', 'M13 3H5v18h14V9l-6-6v6h6M9 13h6m-6 4h4'],
+  ['package-trap', 'Package trap', 'Artifact requests', 'M12 2l9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10M7.5 4.5l9 5'],
+  ['git-hook', 'Git hook', 'Hook sample requests', 'M6 3v12m0 0a3 3 0 1 0 .01 0M18 3a3 3 0 1 0 .01 0M6 15c7 0 12-1 12-6'],
+  ['tarbomb', 'Tarbomb', 'Backup requests', 'M3 4h18v5H3zM5 9v11h14V9m-9 5h4'],
+  ['file-flood', 'File flood', 'Distinct object reads', 'M8 3h12v14H8ZM4 7v14h12M11 8h6m-6 4h4'],
+  ['memory-bomb', 'Memory bomb', 'Snapshot requests', 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3'],
+  ['leaked-repo', 'Leaked repo', 'Source archive requests', 'M5 19a2 2 0 0 1 2-2h12V3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12M10 7h5m-5 4h3m4 6v4'],
+  ['env-canary', 'Env canary', 'Config access or reuse', 'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4'],
+  ['file-canary', 'File canary', 'Unexpected file reads', 'M13 3H5v18h14V9l-6-6v6h6M8 15q4-6 8 0-4 6-8 0Zm4 0h.01']
+]
+const $ = id => document.getElementById(id)
+const selected = new Set()
+const preview = $('preview')
+const channel = $('channel')
+const copyLabel = $('copy').querySelector('span')
+let resetTimer
+for (const [id, info] of Object.entries(catalog.channels)) {
+  channel.add(new Option(info.name, id))
+}
+for (const [id, name, signal, path] of choices) {
+  const button = document.createElement('button')
+  button.className = 'choice'
+  button.dataset.id = id
+  button.title = catalog.recipes.find(r => r.id === id)?.summary ?? 'Clear manual choices and let the coding agent select one decoy.'
+  button.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg><span><span class="name">' + name + '</span><span class="signal">' + signal + '</span></span><span class="box" aria-hidden="true"></span>'
+  button.onclick = () => {
+    if (id === 'auto') selected.clear()
+    else if (!selected.delete(id)) selected.add(id)
+    update()
+  }
+  $('grid').append(button)
+}
+function update() {
+  clearTimeout(resetTimer)
+  copyLabel.textContent = 'Copy prompt'
+  $('feedback').textContent = ''
+  for (const button of $('grid').children) {
+    const id = button.dataset.id
+    button.setAttribute('aria-pressed', id === 'auto' ? !selected.size : selected.has(id))
+  }
+  $('selection').textContent = selected.size ? selected.size + ' selected' : 'Auto'
+  $('all').textContent = selected.size === catalog.recipes.length ? 'Clear all' : 'Select all'
+  const value = compose(catalog, [...selected], channel.value)
+  $('words').textContent = value.trim().split(/\s+/).length.toLocaleString('en') + ' words'
+  preview.replaceChildren()
+  for (const line of value.split(/(?<=\n)/)) {
+    if (line.startsWith('#')) {
+      const heading = document.createElement(line.startsWith('##') ? 'b' : 'strong')
+      heading.textContent = line
+      preview.append(heading)
+    } else preview.append(line)
+  }
+  preview.scrollTop = 0
+}
+$('all').onclick = () => {
+  if (selected.size === catalog.recipes.length) selected.clear()
+  else catalog.recipes.forEach(r => selected.add(r.id))
+  update()
+}
+channel.onchange = update
+$('copy').onclick = async () => {
+  const value = preview.textContent
+  try {
+    await navigator.clipboard.writeText(value)
+    if (preview.textContent !== value) return
+    copyLabel.textContent = 'Copied!'
+    clearTimeout(resetTimer)
+    resetTimer = setTimeout(() => { copyLabel.textContent = 'Copy prompt' }, 2000)
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(preview)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    $('feedback').textContent = 'Prompt selected. Press ⌘C or Ctrl+C to copy.'
+  }
+}
+$('save').onclick = () => {
+  const link = document.createElement('a')
+  const selection = selected.size === catalog.recipes.length ? 'all' : [...selected].join('-') || 'auto'
+  link.download = 'tarprompts-' + selection + '.md'
+  link.href = URL.createObjectURL(new Blob([preview.textContent], { type: 'text/markdown;charset=utf-8' }))
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+}
+update()
+</script>
+</body>
+</html>

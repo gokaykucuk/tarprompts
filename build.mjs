@@ -1,0 +1,34 @@
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { readCatalog } from './src/catalog.mjs'
+import { compose } from './src/compose.mjs'
+
+const root = new URL('./', import.meta.url)
+const read = file => readFileSync(new URL(file, root), 'utf8')
+const check = process.argv.includes('--check')
+const catalog = readCatalog()
+const html = read('src/picker.html')
+  .replace('/* CATALOG */', () => 'const catalog = ' + JSON.stringify(catalog).replaceAll('<', '\\u003c'))
+  .replace('/* COMPOSE */', () => compose.toString())
+
+const files = new Map([
+  ['index.html', html],
+  ['prompts/auto.md', compose(catalog)],
+  ['prompts/all.md', compose(catalog, ['all'])]
+])
+for (const { id } of catalog.recipes) files.set('prompts/' + id + '.md', compose(catalog, [id]))
+const dir = new URL('prompts/', root)
+if (!check) mkdirSync(dir, { recursive: true })
+for (const name of readdirSync(dir)) {
+  if (name.endsWith('.md') && !files.has('prompts/' + name)) {
+    throw new Error('Review obsolete prompt ' + fileURLToPath(new URL(name, dir)))
+  }
+}
+for (const [file, content] of files) {
+  if (check) {
+    if (read(file) !== content) throw new Error(file + ' is stale. Run node build.mjs')
+  } else {
+    writeFileSync(new URL(file, root), content)
+  }
+}
+console.log((check ? 'Verified ' : 'Built ') + (files.size - 1) + ' prompts and the offline picker.')
