@@ -21,6 +21,8 @@ For example, in a local export service test, the normal denial response exposed 
 
 ## Recipes
 
+The [interactive guide](https://gokaykucuk.github.io/tarprompts/#guide) explains how each decoy works, where it belongs and which action triggers a notification. Open a recipe and choose **Add to prompt** to include it in the builder.
+
 These are independent defensive adaptations of the [Tarpits.ai catalog](https://tarpits.ai/) and [Eye Security's description of its approach](https://labs.eye.security/how-tarpits-ai-started/). The catalog listed the environment and file canaries as upcoming. Both are included here.
 
 | Prompt | What triggers a notification |
@@ -62,7 +64,7 @@ The optional [skill](skills/tarprompts/SKILL.md) has the same instructions. Keep
 
 ## Maintain the library
 
-The shared requirements live in [SKILL.md](skills/tarprompts/SKILL.md). The [recipe definitions](skills/tarprompts/references/recipes.md) supply the titles, summaries and trigger instructions. Edit those sources and rebuild the portable files. When adding a new recipe, add its picker control in [the template](src/picker.html) and extend the catalog test.
+The shared requirements live in [SKILL.md](skills/tarprompts/SKILL.md). The [recipe definitions](skills/tarprompts/references/recipes.md) supply the titles, summaries and trigger instructions. Edit those sources and rebuild the portable files. When adding a new recipe, add its picker control in [the template](src/picker.html), a matching [guide entry](src/guide.mjs) and extend the catalog test.
 
 ```sh
 node build.mjs

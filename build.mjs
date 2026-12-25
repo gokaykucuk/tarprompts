@@ -2,12 +2,14 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { readCatalog } from './src/catalog.mjs'
 import { compose } from './src/compose.mjs'
+import { renderGuide } from './src/guide.mjs'
 
 const root = new URL('./', import.meta.url)
 const read = file => readFileSync(new URL(file, root), 'utf8')
 const check = process.argv.includes('--check')
 const catalog = readCatalog()
 const html = read('src/picker.html')
+  .replace('<!-- GUIDE -->', () => renderGuide(catalog.recipes))
   .replace('/* CATALOG */', () => 'const catalog = ' + JSON.stringify(catalog).replaceAll('<', '\\u003c'))
   .replace('/* COMPOSE */', () => compose.toString())
 

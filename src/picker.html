@@ -13,12 +13,15 @@ body,h1,h2,p,pre{margin:0}
 body{max-width:1392px;padding:0 clamp(20px,4.7vw,72px);margin:auto}
 header,footer,.row,.toolbar,.actions,.choice,.brand,.status{display:flex;align-items:center}
 header,footer,.row,.toolbar{justify-content:space-between}
-header{height:80px;border-bottom:1px solid var(--line)}
+header{height:80px;gap:12px;border-bottom:1px solid var(--line)}
 .brand{gap:10px;font-size:25px;font-weight:720;letter-spacing:-1.3px}
 .brand svg{height:34px;width:34px}
+.guide-link,.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:550;font-size:14px;text-decoration:none}
+.guide-link{margin-left:auto;margin-right:14px}
+.guide-link:hover,.back-link:hover{text-decoration:underline}
 .status{font:12px var(--mono);gap:8px;color:var(--sub)}
 .status::before{content:'';height:7px;width:7px;border-radius:100%;background:#43784b}
-main{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,4.6vw,72px);padding:38px 0 42px}
+.builder{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,4.6vw,72px);padding:38px 0 42px}
 h1{font:500 clamp(39px,4vw,60px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.05em}
 .lead{max-width:520px;color:var(--sub);margin-top:13px;font-size:15px;line-height:1.52}
 .row{margin:28px 0 11px;gap:10px}
@@ -26,7 +29,7 @@ h2,.label{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:
 .small{font:12px var(--mono);color:var(--sub)}
 button,select{font:inherit;color:inherit;cursor:pointer}
 button{border:none;background:none;padding:0}
-button:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid #4880ce;outline-offset:3px}
+:is(a,button,select,summary,pre):focus-visible{outline:3px solid #4880ce;outline-offset:3px}
 #all{font-size:13px;font-weight:580;text-decoration:underline;text-underline-offset:3px}
 #all:hover{color:#4d6514}
 .control{display:flex;gap:15px;align-items:center}
@@ -41,7 +44,14 @@ button:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid #4
 .choice[aria-pressed=true] .box{background:var(--ink);border-color:var(--ink)}
 .choice[aria-pressed=true] .box:before{content:'';border:solid white;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:3.5px;height:7.5px;margin-top:-1.5px}
 #routing{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-select{font-size:14px;font-weight:510;background:#fffefa;padding:9px 10px;border:1px solid #c7cdbc;border-radius:8px}
+.select-wrap{position:relative;flex:none}
+select{appearance:none;-webkit-appearance:none;display:block;width:100%;font-size:14px;font-weight:510;background:#fffefa;padding:10px 43px 10px 13px;border:1px solid #c7cdbc;border-radius:8px;min-height:44px}
+select:hover{border-color:#9b9e8f}
+.chevron{display:grid;place-items:center;pointer-events:none;width:20px;height:20px}
+.chevron::after{content:'';width:8px;height:8px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.select-wrap .chevron{position:absolute;inset-inline-end:12px;top:calc(50% - 10px)}
+select:open + .chevron{transform:rotate(180deg)}
+details[open] .chevron{transform:rotate(180deg)}
 #routing p{font-size:13px;color:var(--sub);margin-top:3px}
 .preview{display:flex;flex-direction:column;background:#1f2723;color:#f8faef;border-radius:18px;position:relative;overflow:hidden;min-width:0}
 .toolbar{padding:21px 24px;border-bottom:1px solid #414a43;gap:10px}
@@ -58,27 +68,60 @@ pre strong{font-weight:600;color:white}
 #save:hover{background:#323e37}
 #feedback:empty{display:none}
 #feedback{font-size:13px;text-align:center;padding:0 16px 16px;color:var(--lemon)}
+#guide{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:clamp(36px,5vw,76px);align-items:start;padding:48px 0}
+.guide-intro{position:sticky;top:32px}
+#guide h2{font:500 clamp(36px,3.55vw,52px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.045em;text-transform:none;text-wrap:balance}
+.guide-tools{margin-top:24px;display:flex;align-items:center;gap:22px}
+#expand{border:1px solid #b5bdad;border-radius:8px;background:#fffefa;padding:9px 14px;font-size:14px;font-weight:550}
+#expand:hover{background:#edf5ba}
+.entries{display:grid;gap:8px}
+details{background:#fffefa;border:1px solid var(--line);border-radius:11px;scroll-margin-top:16px}
+details[open]{border-color:#b5bdad}
+summary{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;cursor:pointer;list-style:none;padding:17px 20px;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f1f3e7}
+.entry-title{display:flex;align-items:center;gap:14px;font-weight:600;letter-spacing:-.3px}
+.area{font-size:13px;color:var(--sub)}
+.explanation{padding:0 32px 22px 55px;font-size:15px;line-height:1.55}
+.explanation h3{margin:17px 0 4px;font-size:14px;font-weight:620;letter-spacing:-.14px}
+.explanation h3:first-child{margin-top:1px}
+.explanation p{max-width:72ch;color:#48534c}
+.trigger{background:#f0f5d6;padding:13px 17px 15px;border-radius:9px;margin:17px 0 15px}
+.trigger h3{display:flex;gap:7px;align-items:center}
+.trigger p{color:#303b28}
+.guide-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:550}
+.guide-actions a{padding:4px 0}
+.pick-recipe{text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.pick-recipe:hover{color:#4d6514}
 footer{gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0 30px;font-size:13px;color:var(--sub)}
 a{color:inherit;text-underline-offset:3px}
 @media(min-width:1000px) and (max-height:820px){
-header{height:62px}main{padding:24px 0;gap:3.6vw}.row{margin-top:19px}.choice{min-height:55px;padding:9px 12px}
+header{height:62px}.builder{padding:24px 0;gap:3.6vw}.row{margin-top:19px}.choice{min-height:55px;padding:9px 12px}
 h1{font-size:46px}#routing{margin-top:16px;padding-top:14px}.lead{margin-top:9px}
 }
 @media(max-width:1120px){
-body{padding:0 3vw}.choice{gap:8px;padding:10px}.name{font-size:14px}.signal{font-size:11.5px}main{gap:26px}
+body{padding:0 3vw}.choice{gap:8px;padding:10px}.name{font-size:14px}.signal{font-size:11.5px}.builder{gap:26px}
 }
 @media(max-width:940px){
-body{padding:0 20px;max-width:720px}header{height:68px}main{display:flex;flex-direction:column;padding:26px 0}h1{font-size:45px}.preview{height:560px}.lead{max-width:none}.choice{padding:11px 13px}.name{font-size:15px}#routing{margin-top:16px;padding-top:16px}
+#guide{display:block;padding:32px 0}.guide-intro{position:static;margin-bottom:22px}.guide-tools{margin-top:16px}
+body{padding:0 20px;max-width:720px}header{height:68px}.builder{display:flex;flex-direction:column;padding:26px 0}h1{font-size:45px}.preview{height:560px}.lead{max-width:none}.choice{padding:11px 13px}.name{font-size:15px}#routing{margin-top:16px;padding-top:16px}
 }
 @media(max-width:560px){
+header .status{display:none}.guide-link{font-size:13px;margin:0}
+#guide{padding:26px 0}#guide h2{font-size:33px}
+summary{grid-template-columns:1fr auto;gap:2px 6px;padding:13px 14px}
+summary .chevron{grid-column:2;grid-row:1/3}
+.entry-title{gap:10px}.area{margin-left:31px;font-size:12px}
+.explanation{padding:4px 14px 14px;font-size:14px}.trigger{padding:12px 13px;margin:14px 0 7px}.pick-recipe{min-height:40px}
+.select-wrap{width:100%}#channel{font-size:16px}
 body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{font-size:37px}.lead{font-size:14px}
 .choice{padding:10px;min-height:74px;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:4px}.choice>span:nth-child(2){grid-column:1/-1;grid-row:2}.box{grid-column:2;grid-row:1}
-.name{font-size:14px}.signal{font-size:11px}.row{margin:20px 0 9px}#routing{flex-wrap:wrap}#routing select{width:100%}.toolbar,.actions{padding:16px}pre{padding:18px;font-size:12px}.toolbar h2,.toolbar span,.status{font-size:11px}.preview{height:500px}.actions button{font-size:13px}.actions #save{padding:0 12px}footer{gap:6px}
+.name{font-size:14px}.signal{font-size:11px}.row{margin:20px 0 9px}#routing{flex-wrap:wrap}.toolbar,.actions{padding:16px}pre{padding:18px;font-size:12px}.toolbar h2,.toolbar span,.status{font-size:11px}.preview{height:500px}.actions button{font-size:13px}.actions #save{padding:0 12px}footer{gap:6px}
 }
 </style>
 </head>
 <body>
-<header>
+<header id="builder">
   <div class="brand">
     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
       <path d="M37 18C36 7 28 1 16 4 5 7 0 19 5 29c4 9 15 11 22 5 5-4 12-6 10-16Z"/>
@@ -88,9 +131,11 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
     </svg>
     tarprompts
   </div>
+  <a class="guide-link" href="#guide">Tarpit guide<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
   <span class="status">Works offline</span>
 </header>
 <main>
+<div class="builder">
 <section aria-label="Prompt options">
   <h1>Build a tarprompt</h1>
   <p class="lead">Paste the prompt into a coding agent in your project. It will inspect the code, add randomized decoys and test alerts to the right team.</p>
@@ -98,10 +143,13 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
   <div id="grid" class="grid" role="group" aria-labelledby="decoy-label"></div>
   <div id="routing">
     <div><label class="label" for="channel">Alert delivery</label><p>Use the project’s security or on-call team.</p></div>
-    <select id="channel"></select>
+    <div class="select-wrap">
+      <select id="channel"></select>
+      <span class="chevron" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
-<section class="preview" aria-label="Generated prompt">
+<section class="preview" id="prompt" aria-label="Generated prompt">
   <div class="toolbar">
     <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg>Prompt preview</h2>
     <span id="words"></span>
@@ -112,6 +160,20 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
     <button id="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save .md</button>
   </div>
   <div id="feedback" role="status"></div>
+</section>
+</div>
+<section id="guide" aria-labelledby="guide-title">
+  <div class="guide-intro">
+    <h2 id="guide-title">How each tarpit works</h2>
+    <p class="lead">A tarpit is a decoy that looks like part of your service. Once configured, it alerts your security or on-call team when someone takes a specific action. Repeat hits are grouped.</p>
+    <div class="guide-tools">
+      <button id="expand" type="button" aria-controls="entries">Expand all</button>
+      <a class="back-link" href="#builder">Back to builder <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="entries" id="entries">
+    <!-- GUIDE -->
+  </div>
 </section>
 </main>
 <footer><span>Defensive decoys only. The builder never reads your project or sends alerts.</span><span><a href="https://github.com/gokaykucuk/tarprompts" target="_blank" rel="noopener noreferrer">Source on GitHub</a> · Inspired by <a href="https://tarpits.ai/" target="_blank" rel="noopener noreferrer">Tarpits.ai</a></span></footer>
@@ -135,6 +197,8 @@ const choices = [
 ]
 const $ = id => document.getElementById(id)
 const selected = new Set()
+const entries = [...$('entries').querySelectorAll('details')]
+const guideButtons = new Map()
 const preview = $('preview')
 const channel = $('channel')
 const copyLabel = $('copy').querySelector('span')
@@ -154,6 +218,13 @@ for (const [id, name, signal, path] of choices) {
     update()
   }
   $('grid').append(button)
+  if (id !== 'auto') {
+    const entry = $('guide-' + id)
+    entry.querySelector('.entry-title').prepend(button.querySelector('svg').cloneNode(true))
+    const pick = entry.querySelector('.pick-recipe')
+    pick.onclick = button.onclick
+    guideButtons.set(id, { pick, name, link: entry.querySelector('a') })
+  }
 }
 function update() {
   clearTimeout(resetTimer)
@@ -162,6 +233,11 @@ function update() {
   for (const button of $('grid').children) {
     const id = button.dataset.id
     button.setAttribute('aria-pressed', id === 'auto' ? !selected.size : selected.has(id))
+  }
+  for (const [id, { pick, name, link }] of guideButtons) {
+    link.hidden = !selected.has(id)
+    pick.textContent = selected.has(id) ? 'Remove from prompt' : 'Add to prompt'
+    pick.setAttribute('aria-label', pick.textContent + ' — ' + name)
   }
   $('selection').textContent = selected.size ? selected.size + ' selected' : 'Auto'
   $('all').textContent = selected.size === catalog.recipes.length ? 'Clear all' : 'Select all'
@@ -182,6 +258,23 @@ $('all').onclick = () => {
   else catalog.recipes.forEach(r => selected.add(r.id))
   update()
 }
+function updateExpandLabel() {
+  $('expand').textContent = entries.every(entry => entry.open) ? 'Collapse all' : 'Expand all'
+}
+$('expand').onclick = () => {
+  const expand = entries.some(entry => !entry.open)
+  for (const entry of entries) entry.open = expand
+}
+for (const entry of entries) entry.ontoggle = updateExpandLabel
+function openLinkedEntry() {
+  const target = document.getElementById(location.hash.slice(1))
+  if (entries.includes(target)) {
+    target.open = true
+    target.scrollIntoView()
+  }
+}
+window.addEventListener('hashchange', openLinkedEntry)
+openLinkedEntry()
 channel.onchange = update
 $('copy').onclick = async () => {
   const value = preview.textContent
