@@ -11,6 +11,14 @@ Give a coding agent a prompt that asks it to inspect your repository, implement 
 
 For offline use, save [index.html](https://raw.githubusercontent.com/gokaykucuk/tarprompts/main/index.html) and open it locally. You can also paste [the automatic prompt](prompts/auto.md), [all compatible recipes](prompts/all.md) or any individual Markdown file below. Each prompt stands alone. The builder only composes text. It never opens the target repository or contacts an alert service.
 
+## Simulate a tarpit
+
+[Open the simulator](https://gokaykucuk.github.io/tarprompts/#simulations) or select **Simulate** in a guide entry. The attacker view shows a fictional service. The team view explains which actions stay quiet and previews the latest notification. Switch between inbox, email, on-call and webhook views without changing your prompt.
+
+Try the [token canary](https://gokaykucuk.github.io/tarprompts/#sim-token-canary) with and without the preview token. Both requests show the same denial, but only exact reuse alerts the team. In [File flood](https://gokaykucuk.github.io/tarprompts/#sim-file-flood), open three different files within five simulated minutes. Try a repeat read or choose **Wait 5 min** to see how the count changes.
+
+The demo runs locally with fictional data, an example clock and a five-minute alert grouping window. Each action advances the clock by 15 seconds unless labeled otherwise. No service is contacted, no files are fetched and no alerts are sent. The previews illustrate what a configured notifier could send. They do not verify live delivery.
+
 ## What every prompt requires
 
 **Placement that fits the service.** The agent traces existing routes, error responses, storage and deployment conventions. It randomly chooses an unused location and synthetic details once per environment, checks for collisions and keeps the result consistent across replicas and restarts. A repeat run preserves the placement. Web tests follow a passive clue from an existing surface to the decoy.
@@ -64,7 +72,7 @@ The optional [skill](skills/tarprompts/SKILL.md) has the same instructions. Keep
 
 ## Maintain the library
 
-The shared requirements live in [SKILL.md](skills/tarprompts/SKILL.md). The [recipe definitions](skills/tarprompts/references/recipes.md) supply the titles, summaries and trigger instructions. Edit those sources and rebuild the portable files. When adding a new recipe, add its picker control in [the template](src/picker.html), a matching [guide entry](src/guide.mjs) and extend the catalog test.
+The shared requirements live in [SKILL.md](skills/tarprompts/SKILL.md). The [recipe definitions](skills/tarprompts/references/recipes.md) supply the titles, summaries and trigger instructions. Edit those sources and rebuild the portable files. When adding a new recipe, add its picker control in [the template](src/picker.html), a matching [guide entry](src/guide.mjs) and a [simulation](src/scenarios.mjs). Extend the catalog and simulation tests.
 
 ```sh
 node build.mjs

@@ -17,7 +17,7 @@ header{height:80px;gap:12px;border-bottom:1px solid var(--line)}
 .brand{gap:10px;font-size:25px;font-weight:720;letter-spacing:-1.3px}
 .brand svg{height:34px;width:34px}
 .guide-link,.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:550;font-size:14px;text-decoration:none}
-.guide-link{margin-left:auto;margin-right:14px}
+.guide-link{margin-right:14px}.sim-nav{margin-left:auto}
 .guide-link:hover,.back-link:hover{text-decoration:underline}
 .status{font:12px var(--mono);gap:8px;color:var(--sub)}
 .status::before{content:'';height:7px;width:7px;border-radius:100%;background:#43784b}
@@ -107,7 +107,7 @@ body{padding:0 3vw}.choice{gap:8px;padding:10px}.name{font-size:14px}.signal{fon
 body{padding:0 20px;max-width:720px}header{height:68px}.builder{display:flex;flex-direction:column;padding:26px 0}h1{font-size:45px}.preview{height:560px}.lead{max-width:none}.choice{padding:11px 13px}.name{font-size:15px}#routing{margin-top:16px;padding-top:16px}
 }
 @media(max-width:560px){
-header .status{display:none}.guide-link{font-size:13px;margin:0}
+header .status{display:none}.guide-link{font-size:13px;margin-right:0}.guide-link span{display:none}
 #guide{padding:26px 0}#guide h2{font-size:33px}
 summary{grid-template-columns:1fr auto;gap:2px 6px;padding:13px 14px}
 summary .chevron{grid-column:2;grid-row:1/3}
@@ -117,6 +117,99 @@ summary .chevron{grid-column:2;grid-row:1/3}
 body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{font-size:37px}.lead{font-size:14px}
 .choice{padding:10px;min-height:74px;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:4px}.choice>span:nth-child(2){grid-column:1/-1;grid-row:2}.box{grid-column:2;grid-row:1}
 .name{font-size:14px}.signal{font-size:11px}.row{margin:20px 0 9px}#routing{flex-wrap:wrap}.toolbar,.actions{padding:16px}pre{padding:18px;font-size:12px}.toolbar h2,.toolbar span,.status{font-size:11px}.preview{height:500px}.actions button{font-size:13px}.actions #save{padding:0 12px}footer{gap:6px}
+}
+@media(max-width:390px){.guide-link svg{display:none}header{gap:10px}}
+#simulations{border-top:1px solid var(--line);padding:44px 0 36px}
+.sim-heading,.sim-switch,.sim-strip,.sim-location,.sim-meta,.sim-footer,#sim-reset,.sim-strip h3{display:flex;align-items:center}
+.sim-heading,.sim-strip,.sim-location,.sim-meta,.sim-footer{justify-content:space-between;gap:12px}
+.sim-heading{margin-bottom:26px}
+#sim-title{font:500 clamp(36px,3.55vw,52px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.045em;text-transform:none}
+.sim-switch{gap:8px}
+#simulations svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#simulations .select-wrap{width:auto}
+.sim-switch button{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid #c7cdbc;background:#fffefa;border-radius:8px}
+.sim-switch button:hover{background:#edf5ba}
+#sim-scenario{min-width:200px;font-size:15px}
+.sim-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.actor-panel,.team-panel{display:flex;flex-direction:column;border-radius:15px;min-width:0}
+.actor-panel{color:#f8faef;background:#1f2723}
+.team-panel{background:#fffefa;border:1px solid #ccd2c4}
+.sim-strip{padding:10px 24px;min-height:64px;border-bottom:1px solid var(--line)}
+.actor-panel .sim-strip{border-color:#414a43}
+.sim-strip h3{gap:9px;margin:0}
+#sim-time{font:12px var(--mono);color:#bfcbbe}
+#sim-channel{font-size:13px;padding:6px 34px 6px 10px;min-height:34px}
+.sim-strip .select-wrap .chevron{inset-inline-end:7px}
+.sim-strip .chevron::after{width:7px;height:7px}
+.actor-body,.team-body{display:flex;flex-direction:column;padding:23px 24px;flex:1}
+.actor-body{justify-content:space-between;gap:24px}
+.sim-location{font-weight:550;font-size:16px;flex-wrap:wrap}
+#sim-status{font:12px var(--mono);color:var(--lemon)}
+#sim-body,#sim-json{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono)}
+#sim-body{padding:16px 18px;background:#151c18;border:1px solid #36443b;border-radius:9px;margin-top:15px;color:#d9e3dd;min-height:145px}
+#sim-choices{display:flex;gap:8px;flex-wrap:wrap}
+#sim-choices button{padding:10px 14px;min-height:42px;border-radius:8px;font-size:14px;font-weight:550;color:#f8faef;border:1px solid #617167}
+#sim-choices button:hover{background:#3a493e}
+#sim-choices button:first-child:not(.file-action){background:var(--lemon);color:#1b2419;border-color:transparent}
+#sim-choices button:first-child:not(.file-action):hover{background:#e8f79c}
+#sim-choices .read-file{background:#35462e;color:var(--lemon);border-color:#95aa5e}
+#sim-choices .read-file::before{content:'✓ '}
+#simulations [hidden]{display:none}
+.team-body{justify-content:center;overflow-wrap:anywhere}
+#sim-empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#sim-empty svg{width:56px;height:56px;border-radius:50%;background:#eef1e8;padding:10px;color:#596650;stroke-width:1.9}
+#sim-empty strong{font-size:20px;letter-spacing:-.6px;font-weight:600}
+#sim-reason{font-size:14px;line-height:1.55;color:var(--sub);margin:7px auto 0;text-align:center;max-width:42ch}
+#sim-message:not([hidden]) + #sim-reason{margin:18px 0 0;padding:10px 14px;border-radius:7px;background:#eff5d3;color:#303b28;max-width:none;text-align:left}
+.sim-meta{flex-wrap:wrap;gap:6px;font:12px/1.5 var(--mono);color:#536149}
+#sim-subject{font-size:21px;line-height:1.2;letter-spacing:-.5px;font-weight:620;margin:15px 0 7px}
+#sim-card p{font-size:14px;line-height:1.55;color:#48534c}
+#sim-card .sim-followup{margin-top:10px}
+.sim-followup strong{font-weight:600;color:var(--ink);margin-right:4px}
+.sim-fields{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;color:var(--sub);font:12px/1.6 var(--mono)}
+#sim-json{margin-top:12px;color:#334432;background:#f4f6ef;border:1px solid var(--line);font-size:12px;padding:12px;border-radius:7px}
+.sim-footer{margin:15px 2px 0;font-size:14px;font-weight:550;flex-wrap:wrap}
+#sim-reset{min-height:36px;font-weight:550}
+#sim-reset svg{margin-right:7px}
+#sim-reset span{margin-left:.27em}
+#sim-reset:hover{text-decoration:underline;text-underline-offset:3px}
+#sim-count{font:12px var(--mono);color:var(--sub)}
+.sim-launch{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#1f2723;color:#f8faef;border-radius:7px;min-height:38px;padding:0 12px}
+.sim-launch:hover{background:#3b4b3e}
+.sim-launch svg{color:var(--lemon)}
+.guide-actions{justify-content:flex-start;column-gap:18px}
+.guide-actions a[href="#prompt"]{margin-left:auto}
+@media(max-width:940px){
+  #simulations{padding:32px 0 24px}
+  .sim-heading{display:block;margin-bottom:16px}
+  .sim-switch{margin-top:18px}
+  .sim-panels{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sim-strip{min-height:52px;padding:8px 18px}
+  .actor-body,.team-body{padding:17px 18px}
+  .actor-body{gap:15px}
+  #sim-body{margin-top:10px;min-height:0}
+  #sim-empty{flex-direction:row;gap:10px}
+  #sim-empty svg{width:35px;height:35px;padding:6px}
+  #sim-empty strong{font-size:17px}
+  #sim-reason{margin:8px 0 0;text-align:left;max-width:none}
+}
+@media(max-width:560px){
+  #simulations{padding:26px 0 20px}
+  #sim-title{font-size:33px}
+  .sim-switch .select-wrap{flex:1;min-width:0}
+  #sim-scenario{min-width:0;font-size:16px}
+  .actor-body,.team-body{padding:14px}
+  .sim-strip{padding:8px 14px;gap:5px}
+  .sim-strip h3{font-size:11px;letter-spacing:.55px;gap:6px}
+  .sim-location{font-size:14px;gap:6px}
+  #sim-body{font-size:12px;padding:12px}
+  #sim-status,#sim-time{font-size:11px}
+  #sim-choices{gap:6px}
+  #sim-choices button{font-size:13px;padding:9px 10px}
+  .sim-footer{gap:8px;font-size:13px;margin:10px 0 0}
+  #sim-reset span{display:none}
+  #sim-count{order:1;width:100%}
+  .guide-actions{column-gap:12px;font-size:13px}
 }
 </style>
 </head>
@@ -131,7 +224,8 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
     </svg>
     tarprompts
   </div>
-  <a class="guide-link" href="#guide">Tarpit guide<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+  <a class="guide-link sim-nav" href="#simulations">Simulations<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+  <a class="guide-link" href="#guide"><span>Tarpit</span> Guide<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
   <span class="status">Works offline</span>
 </header>
 <main>
@@ -162,6 +256,73 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
   <div id="feedback" role="status"></div>
 </section>
 </div>
+<section id="simulations" aria-labelledby="sim-title">
+  <div class="sim-heading">
+    <div>
+      <h2 id="sim-title">Tarpit simulator</h2>
+      <p class="lead">Try an action in the attacker view and watch the team inbox. All data is fictional. Nothing is sent.</p>
+    </div>
+    <div class="sim-switch">
+      <button id="sim-prev" aria-label="Previous tarpit" title="Previous tarpit"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
+      <div class="select-wrap">
+        <select id="sim-scenario" aria-label="Simulated tarpit"></select>
+        <span class="chevron" aria-hidden="true"></span>
+      </div>
+      <button id="sim-next" aria-label="Next tarpit" title="Next tarpit"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="sim-panels">
+    <div class="actor-panel">
+      <div class="sim-strip">
+        <h3 class="label"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m3 4 6 6-6 6m8-1h6"/></svg>Attacker view</h3>
+        <span id="sim-time"></span>
+      </div>
+      <div class="actor-body">
+        <div id="sim-response" aria-live="polite" aria-atomic="true">
+          <div class="sim-location"><span id="sim-location"></span><span id="sim-status"></span></div>
+          <code id="sim-body"></code>
+        </div>
+        <div id="sim-choices" role="group" aria-label="Simulated actions"></div>
+      </div>
+    </div>
+    <div class="team-panel">
+      <div class="sim-strip">
+        <h3 class="label"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M15 8a5 5 0 0 0-10 0c0 5-2 5-2 7h14c0-2-2-2-2-7M8 18h4M10 3V1"/></svg>Team notification</h3>
+        <div class="select-wrap">
+          <select id="sim-channel" aria-label="Notification preview channel">
+            <option value="auto">Inbox</option>
+            <option value="email">Email</option>
+            <option value="webhook">Webhook</option>
+            <option value="on-call">On-call</option>
+          </select>
+          <span class="chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="team-body" aria-live="polite" aria-atomic="true">
+        <div id="sim-empty">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 22l6-12h18l6 12v9H5zM5 22h10l2 4h6l2-4h10"/></svg>
+          <strong>No alert yet</strong>
+        </div>
+        <div id="sim-message" hidden>
+          <div class="sim-meta"><span id="sim-target"></span><span id="sim-stamp"></span></div>
+          <div id="sim-card">
+            <h4 id="sim-subject"></h4>
+            <p id="sim-observation"></p>
+            <p class="sim-followup"><strong>Next step</strong> <span id="sim-triage"></span></p>
+            <div class="sim-fields" id="sim-fields"></div>
+          </div>
+          <code id="sim-json" hidden></code>
+        </div>
+        <p id="sim-reason"></p>
+      </div>
+    </div>
+  </div>
+  <div class="sim-footer">
+    <button id="sim-reset"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4v5h5M3 9a7 7 0 1 1 1.5 5"/></svg>Reset<span> simulation</span></button>
+    <div id="sim-count"></div>
+    <a id="sim-guide" href="#guide">Read guide ↓</a>
+  </div>
+</section>
 <section id="guide" aria-labelledby="guide-title">
   <div class="guide-intro">
     <h2 id="guide-title">How each tarpit works</h2>
@@ -188,6 +349,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client sends the exact token to the paired route. Viewing the sample or sending a different token triggers no alert.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-token-canary" aria-label="Simulate Token canary"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -209,6 +371,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client opens a listed folder below the snapshot. Reading the denial page or the snapshot listing alone won’t trigger an alert.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-endless-folders" aria-label="Simulate Endless folders"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -230,6 +393,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client requests the exact revision with GET. Viewing the original page alone sends no alert.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-context-bomb" aria-label="Simulate Context bomb"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -251,6 +415,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client requests that release’s file with GET. The service ignores metadata requests and checks for other versions.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-package-trap" aria-label="Simulate Package trap"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -272,6 +437,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client requests the contents of the hook sample. The alert records only the file request. Browsing the list won’t trigger it.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-git-hook" aria-label="Simulate Git hook"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -293,6 +459,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>The first GET for the named archive sends an alert. Partial requests are grouped together. The service ignores directory views and header checks.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-tarbomb" aria-label="Simulate Tarbomb"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -314,6 +481,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>The third distinct file request in the same collection within five minutes triggers one alert. A single preview won’t reach the threshold. Several visitors can contribute to the count.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-file-flood" aria-label="Simulate File flood"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -335,6 +503,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client requests the exact snapshot detail with GET. The service ignores index views and requests for other snapshots.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-memory-bomb" aria-label="Simulate Memory bomb"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -356,6 +525,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>A client requests the snapshot for that revision. Project previews and real release downloads won’t trigger this alert.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-leaked-repo" aria-label="Simulate Leaked repo"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -377,6 +547,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>An unexpected direct read of that entry sends an alert. In reuse mode, only the exact value reaching the paired endpoint counts. Routine startup checks are excluded.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-env-canary" aria-label="Simulate Env canary"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -398,6 +569,7 @@ body{padding:0 15px}.brand{font-size:21px}.brand svg{height:28px;width:28px}h1{f
       <p>The audit log records an unexpected open or read of that file. The service ignores directory listings, metadata checks and recognized backup jobs.</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-file-canary" aria-label="Simulate File canary"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>
@@ -476,7 +648,7 @@ for (const [id, name, signal, path] of choices) {
     entry.querySelector('.entry-title').prepend(button.querySelector('svg').cloneNode(true))
     const pick = entry.querySelector('.pick-recipe')
     pick.onclick = button.onclick
-    guideButtons.set(id, { pick, name, link: entry.querySelector('a') })
+    guideButtons.set(id, { pick, name, link: entry.querySelector('a[href="#prompt"]') })
   }
 }
 function update() {
@@ -555,6 +727,160 @@ $('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
 }
 update()
+const scenarios = {"token-canary":{"service":"reports-api","decoy":"TC-07","confidence":"High","subject":"Preview token reused","observation":"The exact preview token was presented to its paired resource. Access was denied.","triage":"Check the API audit trail for related requests and scheduled tests.","start":{"title":"Report preview","status":"200 OK","body":"{\n  \"report\": \"Monthly summary\",\n  \"preview_token\": \"sample-7K2\",\n  \"access\": \"restricted\"\n}","reason":"Opening the preview only reveals a token. The service watches for that exact value to come back.","choices":["reuse","omit"]},"actions":{"reuse":{"label":"Use preview token","title":"Monthly summary","status":"403 Forbidden","body":"Access denied.\n\nYou do not have permission to view this report.","hit":true},"omit":{"label":"Open without token","title":"Monthly summary","status":"403 Forbidden","body":"Access denied.\n\nYou do not have permission to view this report.","reason":"The service denied access, but the request contained no matching token."}}},"endless-folders":{"service":"archive-browser","decoy":"EF-12","confidence":"Medium","subject":"Archive subfolder opened","observation":"A reader followed the snapshot listing into a registered child folder at depth 1.","triage":"Compare the access time with approved inventory and archive jobs.","start":{"title":"Export archive","status":"403 Forbidden","body":"Directory listing disabled.\n\nLast snapshot · April 16\nArchive status · Read only","reason":"The denial page contains a snapshot reference. Nothing below the snapshot has been opened.","choices":["snapshot","status"]},"actions":{"snapshot":{"label":"View snapshot","title":"April 16 / Snapshot","status":"200 OK","body":"Name                 Type\nledger-09            Folder\nrollup-02            Folder","reason":"The snapshot index is visible. Opening a listed child folder is the first qualifying action.","choices":["ledger","rollup","status"]},"status":{"label":"Check status","title":"Archive status","status":"200 OK","body":"Read only\nLast snapshot · April 16\nNext refresh · April 17","reason":"A status check only reads archive metadata."},"ledger":{"label":"Open ledger-09","title":"April 16 / ledger-09","status":"200 OK","body":"Name                 Type\nquarterly            Folder\nopening.csv          File","hit":true,"choices":["ledger","rollup","snapshot"]},"rollup":{"label":"Open rollup-02","title":"April 16 / rollup-02","status":"200 OK","body":"Name                 Type\nregional             Folder\nindex.csv            File","hit":true,"choices":["ledger","rollup","snapshot"]}}},"context-bomb":{"service":"docs-portal","decoy":"CB-34","confidence":"Medium","subject":"Referenced revision requested","observation":"A client fetched the exact document revision mentioned only in page metadata.","triage":"Check link preview activity and documentation crawler schedules.","start":{"title":"Handbook / Page details","status":"200 OK","body":"Title       Release notes\nEdition     Spring\nRevision    draft-84\nVisibility  Archived","reason":"Viewing page metadata leaves the referenced revision untouched.","choices":["revision","current"]},"actions":{"revision":{"label":"Read draft-84","title":"Release notes / draft-84","status":"200 OK","body":"Spring release notes\n\nArchived draft. See the current edition for the latest changes.","hit":true},"current":{"label":"Read current edition","title":"Release notes / Current","status":"200 OK","body":"Spring release notes\n\nNavigation and accessibility updates.","reason":"The current edition is a normal page. Only the draft is monitored."}}},"package-trap":{"service":"artifact-catalog","decoy":"PK-19","confidence":"Medium","subject":"Package artifact requested","observation":"The service received a download request for an isolated release. It served no installable package.","triage":"Check whether a dependency inventory job followed the catalog entry.","start":{"title":"Package catalog / atlas-ui","status":"200 OK","body":"Release     2.4.0-rc.3\nChannel     Internal preview\nArtifact    atlas-ui-rc.3.tgz","reason":"Reading release metadata is common. A request for the artifact itself triggers the decoy.","choices":["artifact","info"]},"actions":{"artifact":{"label":"Request artifact","title":"atlas-ui-rc.3.tgz","status":"410 Gone","body":"This build is no longer available.\n\nRetention period expired.","hit":true},"info":{"label":"View release notes","title":"Release notes","status":"200 OK","body":"Release candidate 3\n\nIncludes icon updates and new translations.","reason":"Reading release notes does not request the artifact."}}},"git-hook":{"service":"developer-portal","decoy":"GH-25","confidence":"Medium","subject":"Hook sample opened","observation":"A client requested the plain-text hook sample. The service can only observe the file request.","triage":"Review developer portal access and indexing jobs around this time.","start":{"title":"Templates / Release tools","status":"200 OK","body":"Revision 9b2\n\nREADME.md             Text\npre-commit.sample     Text","reason":"The directory listing exposes a filename. Only opening the sample triggers an alert.","choices":["sample","readme"]},"actions":{"sample":{"label":"Open hook sample","title":"pre-commit.sample","status":"200 OK","body":"Release checks\n\nThis sample describes the formatting checks used before a release.","hit":true},"readme":{"label":"Read README","title":"README.md","status":"200 OK","body":"Release tools\n\nA collection of reference documents for maintainers.","reason":"The README is an ordinary document. Only the hook sample is monitored."}}},"tarbomb":{"service":"backup-index","decoy":"TB-08","confidence":"Medium","subject":"Backup archive requested","observation":"A client requested the designated backup archive. The record covers the request only.","triage":"Compare the event with authorized restore checks and backup schedules.","start":{"title":"Backups / Weekly","status":"200 OK","body":"Filename    weekly-0416.tar\nCreated     April 16\nRetention   30 days","reason":"The listing contains a filename. Viewing it or checking headers does not request the archive body.","choices":["archive","headers"]},"actions":{"archive":{"label":"Request archive","title":"weekly-0416.tar","status":"200 OK","body":"Transfer complete\n\nArchive size   2 KB\nContents       manifest.txt","hit":true},"headers":{"label":"Check headers","title":"Archive headers","status":"200 OK","body":"Content-Type: application/x-tar\nContent-Length: 2048\n\nNo response body.","reason":"This was a header check. Only a request for the archive body qualifies."}}},"file-flood":{"service":"export-browser","decoy":"FF-31","confidence":"Medium","subject":"Three distinct exports requested","observation":"At least three different files in the same collection were requested within five minutes. This count can include multiple readers.","triage":"Check the collection audit trail for scheduled previews or batch exports.","start":{"title":"Exports / Regional totals","status":"200 OK","body":"north.csv      30 B\nsouth.csv      30 B\neast.csv       29 B\nwest.csv       29 B","reason":"Open three different files within five simulated minutes. Reopening one file counts only once.","choices":["north","south","east","west","wait"]},"actions":{"north":{"label":"north.csv","title":"north.csv","status":"200 OK","body":"region,month,total\nnorth,04,24","file":"north"},"south":{"label":"south.csv","title":"south.csv","status":"200 OK","body":"region,month,total\nsouth,04,25","file":"south"},"east":{"label":"east.csv","title":"east.csv","status":"200 OK","body":"region,month,total\neast,04,26","file":"east"},"west":{"label":"west.csv","title":"west.csv","status":"200 OK","body":"region,month,total\nwest,04,27","file":"west"},"wait":{"label":"Wait 5 min","title":"Exports / Regional totals","status":"Idle","body":"Five minutes later\n\nThe same collection is still available.","seconds":300,"reason":"Five minutes have passed. Previous file requests have aged out of the count."}}},"memory-bomb":{"service":"build-diagnostics","decoy":"MB-45","confidence":"Medium","subject":"Diagnostic snapshot requested","observation":"A client opened the designated snapshot detail. The service returned a fixed summary.","triage":"Check build monitoring jobs and recent diagnostics access.","start":{"title":"Diagnostics / Build 618","status":"200 OK","body":"Build status     Passed\nRuntime          01m 12s\nSnapshot         heap-18","reason":"The build overview references a snapshot. The diagnostic details have not been opened.","choices":["snapshot","build"]},"actions":{"snapshot":{"label":"View heap-18","title":"Snapshot / heap-18","status":"200 OK","body":"Heap summary\n\nAllocated     42 MB\nPeak          61 MB\nFull report   Expired","hit":true},"build":{"label":"View build log","title":"Build 618 / Log","status":"200 OK","body":"14:12  Tests passed\n14:13  Build completed","reason":"Reading a normal build log leaves the snapshot untouched."}}},"leaked-repo":{"service":"source-viewer","decoy":"LR-51","confidence":"Medium","subject":"Source snapshot requested","observation":"A client requested the archive for the designated revision. The event does not establish a clone or build.","triage":"Compare the request time with authorized source archiving jobs.","start":{"title":"Source / Ember tools","status":"200 OK","body":"Branch      release-april\nRevision    4ca1\nSnapshot    ember-4ca1.zip","reason":"Reading the project summary does not retrieve the source snapshot.","choices":["snapshot","history"]},"actions":{"snapshot":{"label":"Request snapshot","title":"ember-4ca1.zip","status":"200 OK","body":"Transfer complete\n\nREADME.txt\nrelease-notes.txt","hit":true},"history":{"label":"View history","title":"Revision history","status":"200 OK","body":"4ca1    Update documentation\n17ba    Prepare spring release","reason":"The history page does not load an archive."}}},"env-canary":{"service":"settings-vault","decoy":"EC-23","confidence":"High","subject":"Canary setting read","observation":"The configuration audit recorded a direct read of a server-only marker outside normal startup.","triage":"Review the audited read against approved workload identities and deployment activity.","start":{"title":"Settings / Report worker","status":"Inventory","body":"Name      EXPORT_REGION_HINT\nValue     ••••••••\nScope     Server only","reason":"This example uses an audited configuration store. Listing setting names leaves their values unread.","choices":["read","metadata"]},"actions":{"read":{"label":"Reveal value","title":"EXPORT_REGION_HINT","status":"Read","body":"Value     sample-region-7f\nScope     Server only","hit":true},"metadata":{"label":"View metadata","title":"Setting details","status":"Metadata","body":"Scope       Server only\nCreated     April 16\nRevision    3","reason":"A metadata lookup never reads the marker value."}}},"file-canary":{"service":"private-storage","decoy":"FC-62","confidence":"High","subject":"Private canary file read","observation":"Storage auditing recorded an unexpected content read of the monitored file.","triage":"Check storage access records for approved backup or indexing activity.","start":{"title":"Private / Operations","status":"Directory","body":"Name              Type\nrotation.txt      Text document\nhandbook          Folder","reason":"This storage audit distinguishes file contents from directory listings and metadata.","choices":["read","properties"]},"actions":{"read":{"label":"Open rotation.txt","title":"rotation.txt","status":"Opened","body":"Operations rotation\n\nThe spring schedule is pending review.","hit":true},"properties":{"label":"View properties","title":"File properties","status":"Metadata","body":"Type         Text document\nModified     April 16\nAccess       Private","reason":"Reading file properties does not open the document contents."}}}}
+function simulate(scene, previous, choice) {
+  const start = !previous
+  if (!start && !previous.choices.includes(choice)) throw new Error('Action unavailable on this screen')
+  const screen = start ? scene.start : scene.actions[choice]
+  const seconds = start ? 0 : previous.seconds + (screen.seconds ?? 15)
+  const timestamp = new Date(Date.UTC(2026, 3, 16, 14, 30, seconds)).toISOString().replace('.000Z', 'Z')
+  const windowSize = 300
+  const files = Object.fromEntries(Object.entries(previous?.files ?? {}).filter(
+    ([, time]) => seconds - time < windowSize
+  ))
+  const repeat = screen.file && Object.hasOwn(files, screen.file)
+  if (screen.file) files[screen.file] = seconds
+  const count = Object.keys(files).length
+  const hit = screen.hit || (screen.file && !repeat && count >= 3)
+  let reason = screen.reason
+  let alert = previous?.alert ?? null
+  let lastSent = previous?.lastSent ?? null
+  let notifications = previous?.notifications ?? 0
+  let hits = previous?.hits ?? 0
+
+  if (hit && alert && seconds - lastSent < windowSize) {
+    hits++
+    reason = 'Repeat grouped with the previous alert. No new message.'
+  } else if (hit) {
+    notifications++
+    hits = 1
+    lastSent = seconds
+    reason = 'New alert for the security team.'
+    // Keep this allowlist independent from the text in the simulated service.
+    alert = {
+      timestamp,
+      event_id: scene.decoy + '-' + String(notifications).padStart(3, '0'),
+      service: scene.service,
+      environment: 'demo',
+      decoy_id: scene.decoy,
+      confidence: scene.confidence,
+      subject: scene.subject,
+      observation: scene.observation,
+      triage: scene.triage
+    }
+  } else if (screen.file) {
+    reason = repeat
+      ? 'Repeat read. The count stays at ' + count + ' distinct files.'
+      : count + ' of 3 distinct files requested in the last five minutes.'
+  }
+  if (alert && !hit) reason = 'No new alert. ' + reason
+  return {
+    screen, choices: screen.choices ?? scene.start.choices, seconds, timestamp,
+    files, reason, alert, lastSent, notifications, hits
+  }
+}
+// Bind only the local simulation controls. The prompt selection stays independent.
+function mountSimulator() {
+  const selector = $('sim-scenario')
+  const destination = $('sim-channel')
+  const controls = $('sim-choices')
+  const recipes = catalog.recipes
+  for (const recipe of recipes) selector.add(new Option(recipe.title, recipe.id))
+  let state
+  function displayMessage() {
+    const event = state.alert
+    $('sim-empty').hidden = !!event
+    $('sim-message').hidden = !event
+    $('sim-reason').textContent = state.reason
+    $('sim-count').textContent = state.notifications + (state.notifications === 1 ? ' alert' : ' alerts') +
+      (state.hits > 1 ? ' · ' + state.hits + ' grouped hits' : '')
+    if (!event) return
+    const routes = {
+      auto: 'Security inbox',
+      email: 'To security@example.invalid',
+      webhook: 'Internal webhook',
+      'on-call': 'Security on-call'
+    }
+    const webhook = destination.value === 'webhook'
+    $('sim-target').textContent = routes[destination.value]
+    $('sim-stamp').textContent = event.timestamp.slice(11, 19) + ' UTC'
+    $('sim-json').hidden = !webhook
+    $('sim-card').hidden = webhook
+    $('sim-json').textContent = webhook ? JSON.stringify(event, null, 2) : ''
+    $('sim-subject').textContent = (destination.value === 'on-call' ? '[Investigate] ' : '') + event.subject
+    $('sim-observation').textContent = event.observation
+    $('sim-triage').textContent = event.triage
+    $('sim-fields').textContent = [
+      event.service, event.environment, event.confidence + ' confidence',
+      'Decoy ' + event.decoy_id, 'Event ' + event.event_id
+    ].join(' · ')
+  }
+
+  function show(choice) {
+    const scene = scenarios[selector.value]
+    const before = state
+    state = simulate(scene, choice ? before : null, choice)
+    $('sim-time').textContent = state.timestamp.slice(11, 19) + ' UTC'
+    $('sim-location').textContent = state.screen.title
+    $('sim-status').textContent = state.screen.status
+    $('sim-body').textContent = state.screen.body
+    $('sim-guide').href = '#guide-' + selector.value
+    if (before?.choices !== state.choices) {
+      const wasFocused = controls.contains(document.activeElement)
+      controls.replaceChildren()
+      for (const key of state.choices) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.dataset.action = key
+        if (scene.actions[key].file) button.className = 'file-action'
+        button.textContent = scene.actions[key].label
+        button.onclick = () => show(key)
+        controls.append(button)
+      }
+      if (wasFocused) controls.firstElementChild.focus({ preventScroll: true })
+    }
+    for (const button of controls.children) {
+      const file = scene.actions[button.dataset.action].file
+      button.classList.toggle('read-file', !!file && Object.hasOwn(state.files, file))
+    }
+    displayMessage()
+  }
+
+  function changeScene(offset) {
+    selector.selectedIndex = (selector.selectedIndex + offset + recipes.length) % recipes.length
+    show()
+    history.replaceState(null, '', '#sim-' + selector.value)
+  }
+  function followLink() {
+    const recipe = recipes.find(r => location.hash === '#sim-' + r.id)
+    if (!recipe) return
+    selector.value = recipe.id
+    show()
+    $('simulations').scrollIntoView()
+    selector.focus({ preventScroll: true })
+  }
+  selector.onchange = () => changeScene(0)
+  $('sim-next').onclick = () => changeScene(1)
+  $('sim-prev').onclick = () => changeScene(-1)
+  $('sim-reset').onclick = () => show()
+  destination.onchange = displayMessage
+  channel.addEventListener('change', () => {
+    destination.value = channel.value
+    displayMessage()
+  })
+  for (const link of document.querySelectorAll('.sim-launch')) {
+    link.addEventListener('click', event => {
+      if (link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault()
+        followLink()
+      }
+    })
+  }
+  window.addEventListener('hashchange', followLink)
+  show()
+  followLink()
+}
+mountSimulator()
 </script>
 </body>
 </html>

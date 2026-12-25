@@ -1,0 +1,67 @@
+<section id="simulations" aria-labelledby="sim-title">
+  <div class="sim-heading">
+    <div>
+      <h2 id="sim-title">Tarpit simulator</h2>
+      <p class="lead">Try an action in the attacker view and watch the team inbox. All data is fictional. Nothing is sent.</p>
+    </div>
+    <div class="sim-switch">
+      <button id="sim-prev" aria-label="Previous tarpit" title="Previous tarpit"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
+      <div class="select-wrap">
+        <select id="sim-scenario" aria-label="Simulated tarpit"></select>
+        <span class="chevron" aria-hidden="true"></span>
+      </div>
+      <button id="sim-next" aria-label="Next tarpit" title="Next tarpit"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="sim-panels">
+    <div class="actor-panel">
+      <div class="sim-strip">
+        <h3 class="label"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m3 4 6 6-6 6m8-1h6"/></svg>Attacker view</h3>
+        <span id="sim-time"></span>
+      </div>
+      <div class="actor-body">
+        <div id="sim-response" aria-live="polite" aria-atomic="true">
+          <div class="sim-location"><span id="sim-location"></span><span id="sim-status"></span></div>
+          <code id="sim-body"></code>
+        </div>
+        <div id="sim-choices" role="group" aria-label="Simulated actions"></div>
+      </div>
+    </div>
+    <div class="team-panel">
+      <div class="sim-strip">
+        <h3 class="label"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M15 8a5 5 0 0 0-10 0c0 5-2 5-2 7h14c0-2-2-2-2-7M8 18h4M10 3V1"/></svg>Team notification</h3>
+        <div class="select-wrap">
+          <select id="sim-channel" aria-label="Notification preview channel">
+            <option value="auto">Inbox</option>
+            <option value="email">Email</option>
+            <option value="webhook">Webhook</option>
+            <option value="on-call">On-call</option>
+          </select>
+          <span class="chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="team-body" aria-live="polite" aria-atomic="true">
+        <div id="sim-empty">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 22l6-12h18l6 12v9H5zM5 22h10l2 4h6l2-4h10"/></svg>
+          <strong>No alert yet</strong>
+        </div>
+        <div id="sim-message" hidden>
+          <div class="sim-meta"><span id="sim-target"></span><span id="sim-stamp"></span></div>
+          <div id="sim-card">
+            <h4 id="sim-subject"></h4>
+            <p id="sim-observation"></p>
+            <p class="sim-followup"><strong>Next step</strong> <span id="sim-triage"></span></p>
+            <div class="sim-fields" id="sim-fields"></div>
+          </div>
+          <code id="sim-json" hidden></code>
+        </div>
+        <p id="sim-reason"></p>
+      </div>
+    </div>
+  </div>
+  <div class="sim-footer">
+    <button id="sim-reset"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4v5h5M3 9a7 7 0 1 1 1.5 5"/></svg>Reset<span> simulation</span></button>
+    <div id="sim-count"></div>
+    <a id="sim-guide" href="#guide">Read guide ↓</a>
+  </div>
+</section>

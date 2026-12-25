@@ -3,14 +3,22 @@ import { fileURLToPath } from 'node:url'
 import { readCatalog } from './src/catalog.mjs'
 import { compose } from './src/compose.mjs'
 import { renderGuide } from './src/guide.mjs'
+import { scenarios } from './src/scenarios.mjs'
+import { simulate } from './src/simulation.mjs'
 
 const root = new URL('./', import.meta.url)
 const read = file => readFileSync(new URL(file, root), 'utf8')
 const check = process.argv.includes('--check')
 const catalog = readCatalog()
+const inlineData = value => JSON.stringify(value).replaceAll('<', '\\u003c')
 const html = read('src/picker.html')
+  .replace('<!-- SIMULATOR -->', () => read('src/simulator.html').trimEnd())
+  .replace('/* SIMULATOR_CSS */', () => read('src/simulator.css').trimEnd())
+  .replace('/* SIMULATOR_JS */', () => [
+    'const scenarios = ' + inlineData(scenarios), simulate.toString(), read('src/simulator.js').trimEnd()
+  ].join('\n'))
   .replace('<!-- GUIDE -->', () => renderGuide(catalog.recipes))
-  .replace('/* CATALOG */', () => 'const catalog = ' + JSON.stringify(catalog).replaceAll('<', '\\u003c'))
+  .replace('/* CATALOG */', () => 'const catalog = ' + inlineData(catalog))
   .replace('/* COMPOSE */', () => compose.toString())
 
 const files = new Map([

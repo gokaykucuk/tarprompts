@@ -69,7 +69,7 @@ export const guide = {
 }
 
 function escape(text) {
-  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 }
 
 export function renderGuide(recipes) {
@@ -91,6 +91,7 @@ export function renderGuide(recipes) {
       <p>${escape(trigger)}</p>
     </div>
     <div class="guide-actions">
+      <a class="sim-launch" href="#sim-${id}" aria-label="Simulate ${escape(title)}"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Simulate</a>
       <button class="pick-recipe" type="button" aria-controls="grid preview">Add to prompt</button>
       <a href="#prompt" hidden>View prompt ↑</a>
     </div>

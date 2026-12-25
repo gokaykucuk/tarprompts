@@ -15,6 +15,7 @@ test('the offline guide covers every prompt with placement, behavior and notific
     const entry = renderGuide([recipe])
     assert.equal(page.split('id="guide-' + id + '"').length, 2)
     assert.ok(entry.includes(title))
+    assert.ok(entry.includes('href="#sim-' + id + '"'))
     for (const field of ['area', 'how', 'where', 'trigger']) {
       const value = guide[id][field]
       assert.ok(value.trim(), id + ' is missing ' + field)
@@ -24,8 +25,8 @@ test('the offline guide covers every prompt with placement, behavior and notific
 })
 
 test('the guide escapes displayed text and initially opens only the first entry', () => {
-  const html = renderGuide([{ ...recipes[0], title: 'Docs & <sample>' }, recipes[1]])
-  assert.ok(html.includes('Docs &amp; &lt;sample&gt;'))
+  const html = renderGuide([{ ...recipes[0], title: 'Docs & <sample> "v2"' }, recipes[1]])
+  assert.ok(html.includes('aria-label="Simulate Docs &amp; &lt;sample&gt; &quot;v2&quot;"'))
   assert.equal(html.match(/<details [^>]+ open>/g).length, 1)
   assert.ok(html.startsWith('<details id="guide-' + recipes[0].id + '" open>'))
 })
